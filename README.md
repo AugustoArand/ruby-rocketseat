@@ -60,6 +60,31 @@ ruby guess_number/jogo_adivinhacao.rb
 
 ---
 
+### 4. 🎂 Calculadora de Idade
+**Localização:** `calculadora_idade/calculadora_idade.rb`
+
+Uma ferramenta que pergunta a data de nascimento do usuário e calcula a idade exata em anos.
+
+**Funcionalidades:**
+- Solicita data de nascimento no formato "dd/mm/aaaa"
+- Validação de formato com Regex
+- Manipulação de datas usando a classe `Date`
+- Tratamento de erros para datas inválidas (ex: 31/02/2000)
+- Cálculo preciso considerando se o aniversário já ocorreu no ano
+- Validação para evitar datas no futuro
+
+**Conceitos Praticados:**
+- Fundamentos: Entrada e saída
+- Tipos de Dados: Datas, Strings, Regex, Conversões
+- Estruturas de Controle: `begin/rescue` para tratamento de exceções
+
+**Execução:**
+```bash
+ruby calculadora_idade/calculadora_idade.rb
+```
+
+---
+
 ## 🎓 Conceitos de Ruby Utilizados
 
 ### 1. **Classes e Programação Orientada a Objetos**
@@ -144,30 +169,58 @@ numero_secreto = rand(MIN..MAX)
 - Método `rand` para gerar números aleatórios
 - Ranges com `..`
 
-### 9. **Métodos de String**
+### 9. **Manipulação de Datas**
+```ruby
+require 'date'
+
+data_nascimento = Date.new(ano, mes, dia)
+data_atual = Date.today
+idade = data_atual.year - data_nascimento.year
+```
+- Biblioteca `Date` para trabalhar com datas
+- Criação de objetos de data
+- Comparação e cálculos com datas
+
+### 10. **Regex (Expressões Regulares)**
+```ruby
+data_str.match?(/^\d{2}\/\d{2}\/\d{4}$/)
+```
+- Validação de formato usando expressões regulares
+- Método `match?` para verificar padrões
+
+### 11. **Métodos de String**
 ```ruby
 nome.downcase    # Converte para minúsculas
 nome.empty?      # Verifica se está vazio
 nome.include?()  # Verifica se contém substring
+nome.split('/')  # Divide string em array
 ```
 
-### 10. **Validações e Tratamento de Erros**
+### 12. **Validações e Tratamento de Erros**
 ```ruby
 if numero2 == 0
   puts "Erro: Não é possível dividir por zero!"
 else
   resultado = numero1 / numero2
 end
-```
 
-### 11. **Símbolos**
+begin
+  data_nascimento = Date.new(ano, mes, dia)
+rescue Date::Error, ArgumentError
+  puts "❌ Erro: Data inválida!"
+end
+```
+- Estrutura `begin/rescue` para capturar exceções
+- Tratamento de erros específicos (`Date::Error`, `ArgumentError`)
+
+### 13. **Símbolos**
 ```ruby
 { nome: "João", telefone: "123456" }
 # Equivalente a: { :nome => "João", :telefone => "123456" }
 ```
 - Uso de símbolos (`:nome`) como chaves de hash
 
-### 12. **Constantes**
+### 14. **Constantes**
 ```ruby
 MIN = 1
 MAX = 100
